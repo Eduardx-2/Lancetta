@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html
+  lang="es-AR"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/base :: layout('Lancetta · Buscador de relojes y calibres', ~{::main})}"
+>
+  <th:block th:fragment="main">
+    <section id="inicio">
+      <div class="hero">
+        <p class="eyebrow">Buscador de relojes y calibres</p>
+        <h1>¿Qué reloj tenés en la muñeca?</h1>
+        <p class="lead">Buscá por marca, referencia, calibre o serial. Si no sabés nada, probá con una foto.</p>
+
+        <div th:replace="~{fragments/buscador :: caja-grande}"></div>
+
+        <div th:replace="~{fragments/buscador :: ejemplos}"></div>
+      </div>
+
+      <div th:replace="~{fragments/buscador :: avanzada}"></div>
+
+      <div th:replace="~{fragments/buscador :: calibres-populares}"></div>
+    </section>
+
+    <p id="buscando-indicator" class="sr-only" aria-live="polite"></p>
+
+    <div id="resultados-live" aria-live="polite"></div>
+
+    <div id="modal-foto-slot" x-data="modalFoto()">
+      <th:block th:insert="~{fragments/modal-foto :: modal}"></th:block>
+    </div>
+
+    <div id="panel-scrim" hidden aria-hidden="true"></div>
+    <div id="panel-ficha" hidden aria-hidden="true" role="dialog" aria-modal="true"></div>
+  </th:block>
+</html>

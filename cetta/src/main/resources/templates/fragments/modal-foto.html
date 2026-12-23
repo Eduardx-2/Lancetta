@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fragmento · Modal foto · Lancetta</title>
+    <link rel="stylesheet" href="../../static/css/app.css" th:href="@{/css/app.css}" />
+    <script src="../../static/js/tema.js" th:src="@{/js/tema.js}"></script>
+    <script defer src="../../static/js/modal-foto.js" th:src="@{/js/modal-foto.js}"></script>
+    <script defer src="../../static/js/alpine.min.js" th:src="@{/js/alpine.min.js}"></script>
+  </head>
+  <body style="padding: 24px" x-data="modalFoto()">
+    <p class="eyebrow">FRAGMENTO · MODAL FOTO · DATOS DE EJEMPLO</p>
+    <button type="button" class="btn btn-primary" @click="abrir($el)" style="margin: 16px 0">Abrir modal (preview)</button>
+
+    <!-- Modal vivo (Alpine) -->
+    <div
+      th:fragment="modal"
+      class="foto-modal-root"
+      x-show="open"
+      x-cloak
+      @keydown.escape.window="cerrar()"
+      style="display: none"
+      x-bind:style="open ? 'display:block' : 'display:none'"
+    >
+      <div class="foto-scrim" @click="cerrar()" aria-hidden="true"></div>
+      <div
+        class="foto-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="foto-titulo"
+        x-ref="dialog"
+        @click.stop
+        th:attr="hx-get=@{/foto}"
+      >
+        <header class="foto-modal__head">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <h2 id="foto-titulo" class="text-h3" style="margin: 0">Buscar con una foto</h2>
+            <span class="badge-ejemplo">PRÓXIMAMENTE</span>
+          </div>
+          <button type="button" class="btn-icon" @click="cerrar()" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+
+        <div class="alert alert--warm" style="margin: 0 24px 16px">
+          <p style="margin: 0; font-size: 14px">Esta función todavía no está disponible. Así se verá cuando esté lista: los resultados son de ejemplo.</p>
+        </div>
+
+        <!-- Paso: elegir -->
+        <div class="foto-step" x-show="paso === 'elegir'" th:fragment="elegir">
+          <div class="foto-grid">
+            <div>
+              <div class="seg" role="group" aria-label="Qué fotografiar" style="margin-bottom: 16px">
+                <button type="button" :aria-pressed="lado === 'esfera'" @click="lado = 'esfera'">Esfera de frente</button>
+                <button type="button" :aria-pressed="lado === 'tapa'" @click="lado = 'tapa'">Tapa trasera</button>
+              </div>
+              <div class="foto-viewfinder" aria-hidden="true">
+                <div class="foto-viewfinder__frame"></div>
+                <div class="foto-viewfinder__guide"></div>
+                <img src="../../static/img/foto/mi-reloj.svg" th:src="@{/img/foto/mi-reloj.svg}" alt="" width="180" height="180" style="opacity: .35; border-radius: 50%" />
+              </div>
+              <ul class="foto-tips">
+                <li>Buena luz pareja, sin reflejos en el cristal.</li>
+                <li>Reloj centrado, esfera de frente, sin inclinar.</li>
+                <li>En la tapa trasera, que se lea la referencia grabada.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="foto-drop" aria-disabled="true">
+                <p style="margin: 0 0 8px; font-weight: 650">Arrastrá una foto o elegí un archivo</p>
+                <p class="text-sm" style="color: var(--dim); margin: 0 0 16px">JPG, PNG o WebP · hasta 10 MB</p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button type="button" class="btn btn-primary" disabled aria-disabled="true" aria-describedby="foto-prox-motivo">Subir foto</button>
+                  <button type="button" class="btn btn-outline" disabled aria-disabled="true" aria-describedby="foto-prox-motivo">Sacar foto</button>
+                </div>
+                <p id="foto-prox-motivo" class="text-cap" style="color: var(--dim); margin-top: 12px">Disponible pronto</p>
+              </div>
+              <p class="text-sm" style="margin-top: 16px">
+                <button type="button" class="btn btn-ghost" @click="ir('vista-previa')">Ver paso vista previa (demo)</button>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso: candidatos (principal) -->
+        <div class="foto-step" x-show="paso === 'candidatos'" th:fragment="candidatos">
+          <div class="foto-grid">
+            <div>
+              <div class="seg" style="margin-bottom: 16px">
+                <button type="button" aria-pressed="true">Esfera de frente</button>
+                <button type="button" aria-pressed="false">Tapa trasera</button>
+              </div>
+              <div class="foto-viewfinder">
+                <div class="foto-viewfinder__frame"></div>
+                <div class="foto-viewfinder__guide"></div>
+                <img src="../../static/img/foto/mi-reloj.svg" th:src="@{/img/foto/mi-reloj.svg}" alt="Vista previa de ejemplo" width="200" height="200" style="border-radius: 50%" />
+              </div>
+              <ul class="foto-tips">
+                <li>Buena luz pareja, sin reflejos en el cristal.</li>
+                <li>Reloj centrado, esfera de frente, sin inclinar.</li>
+                <li>En la tapa trasera, que se lea la referencia grabada.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="foto-file">
+                <img src="../../static/img/foto/mi-reloj.svg" th:src="@{/img/foto/mi-reloj.svg}" alt="" width="48" height="48" />
+                <div style="flex: 1; min-width: 0">
+                  <strong class="font-mono text-sm">mi-reloj.jpg</strong>
+                  <p class="text-cap" style="margin: 0; color: var(--dim)">1,2 MB · foto de la esfera</p>
+                </div>
+                <button type="button" class="btn btn-ghost" disabled aria-disabled="true" aria-describedby="foto-prox-motivo">Cambiar</button>
+              </div>
+              <h3 class="text-sm" style="margin: 20px 0 8px">Se parece a… <span style="color: var(--dim); font-weight: 500">3 candidatos</span></h3>
+              <ul class="foto-cands">
+                <li class="foto-cand foto-cand--best">
+                  <img src="../../static/img/foto/candidato-srpd55.svg" th:src="@{/img/foto/candidato-srpd55.svg}" alt="" width="56" height="56" />
+                  <div style="flex: 1">
+                    <strong>Seiko 5 Sports</strong>
+                    <p class="font-mono text-sm" style="margin: 0; color: var(--text-2)">SRPD55K1 · 4R36</p>
+                    <div class="foto-pct"><span style="width: 94%"></span></div>
+                    <span class="font-mono text-sm">94 %</span>
+                  </div>
+                  <button type="button" class="btn btn-primary" @click="esEste('SRPD55K1')" th:attr="hx-get=@{/reloj/SRPD55K1}" hx-get="/reloj/SRPD55K1" hx-target="#panel-ficha" hx-swap="innerHTML">Es este</button>
+                </li>
+                <li class="foto-cand">
+                  <img src="../../static/img/foto/candidato-srpd51.svg" th:src="@{/img/foto/candidato-srpd51.svg}" alt="" width="56" height="56" />
+                  <div style="flex: 1">
+                    <strong>Seiko 5 Sports</strong>
+                    <p class="font-mono text-sm" style="margin: 0; color: var(--text-2)">SRPD51K1 · 4R36</p>
+                    <div class="foto-pct"><span style="width: 88%"></span></div>
+                    <span class="font-mono text-sm">88 %</span>
+                  </div>
+                  <button type="button" class="btn btn-outline" @click="esEste('SRPD51K1')">Es este</button>
+                </li>
+                <li class="foto-cand">
+                  <img src="../../static/img/foto/candidato-snzh55.svg" th:src="@{/img/foto/candidato-snzh55.svg}" alt="" width="56" height="56" />
+                  <div style="flex: 1">
+                    <strong>Seiko 5 Sports</strong>
+                    <p class="font-mono text-sm" style="margin: 0; color: var(--text-2)">SNZH55 · 7S36</p>
+                    <div class="foto-pct"><span style="width: 61%"></span></div>
+                    <span class="font-mono text-sm">61 %</span>
+                  </div>
+                  <button type="button" class="btn btn-outline" @click="esEste('SNZH55')">Es este</button>
+                </li>
+              </ul>
+              <p style="margin-top: 16px">
+                <a href="../pages/index.html#inicio" th:href="@{/(q='')}" class="btn btn-ghost">¿Ninguno es? Escribí la referencia</a>
+              </p>
+            </div>
+          </div>
+          <div class="alert alert--info" style="margin-top: 20px">
+            <p style="margin: 0; font-size: 14px">Al tocar «Es este», se abre la ficha en el mismo panel que usás en la búsqueda: despiece, compatibilidades y dónde comprar.</p>
+          </div>
+        </div>
+
+        <!-- Otros pasos Alpine -->
+        <div class="foto-step" x-show="paso === 'vista-previa'">
+          <div class="foto-file" style="max-width: 420px">
+            <img src="../../static/img/foto/mi-reloj.svg" alt="" width="64" height="64" />
+            <div style="flex:1"><strong class="font-mono">mi-reloj.jpg</strong><p class="text-cap" style="margin:0;color:var(--dim)">1,2 MB · foto de la esfera</p></div>
+            <button type="button" class="btn btn-ghost" disabled aria-disabled="true">Cambiar</button>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top: 16px" @click="ir('analizando')">Buscar con esta foto</button>
+        </div>
+
+        <div class="foto-step" x-show="paso === 'analizando'" aria-live="polite" aria-busy="true">
+          <p class="eyebrow">Estamos comparando tu foto con la base…</p>
+          <progress max="100" value="62" style="width: 100%; height: 8px"></progress>
+          <button type="button" class="btn btn-ghost" style="margin-top: 12px" @click="ir('elegir')">Cancelar</button>
+          <button type="button" class="btn btn-outline" style="margin-top: 12px; margin-left: 8px" @click="ir('candidatos')">Ver candidatos (demo)</button>
+        </div>
+
+        <div class="foto-step" x-show="paso === 'permiso'">
+          <div class="alert alert--warn"><p style="margin:0">No pudimos usar la cámara. Podés elegir una foto de tu galería.</p></div>
+          <button type="button" class="btn btn-primary" disabled aria-disabled="true" style="margin-top:12px">Subir foto</button>
+        </div>
+
+        <div class="foto-step" x-show="paso === 'baja-confianza'">
+          <div class="alert alert--warn"><p style="margin:0">No estamos seguros. Probá con otra foto o escribí la referencia.</p></div>
+        </div>
+        <div class="foto-step" x-show="paso === 'sin-coincidencias'">
+          <div class="alert alert--info"><p style="margin:0">No encontramos relojes parecidos.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button type="button" class="btn btn-outline">Escribí la referencia</button>
+            <button type="button" class="btn btn-ghost" @click="lado='tapa'; ir('elegir')">Probar con la tapa trasera</button>
+          </div>
+        </div>
+        <div class="foto-step" x-show="paso === 'error-foto'">
+          <div class="alert alert--error"><p style="margin:0">La foto salió movida. Probá con más luz y sin reflejos.</p></div>
+        </div>
+        <div class="foto-step" x-show="paso === 'error-formato'">
+          <div class="alert alert--error"><p style="margin:0">Usá JPG, PNG o WebP de hasta 10 MB.</p></div>
+        </div>
+        <div class="foto-step" x-show="paso === 'error-red'">
+          <div class="alert alert--error"><p style="margin:0">No hay conexión. Reintentá.</p></div>
+        </div>
+
+        <footer class="foto-modal__foot">
+          <p class="text-cap" style="color: var(--dim); margin: 0">
+            Privacidad [A CONFIRMAR]: Tu foto se usa solo para buscar el reloj. No se publica y se borra al terminar la búsqueda. Sacamos la ubicación de la foto antes de procesarla.
+            <a href="../pages/acerca.html#privacidad" th:href="@{/acerca#privacidad}">Ver privacidad</a>
+          </p>
+          <div class="chips-row" style="margin-top: 12px">
+            <button type="button" class="chip" @click="ir('elegir')">Elegir</button>
+            <button type="button" class="chip" @click="ir('vista-previa')">Vista previa</button>
+            <button type="button" class="chip" @click="ir('analizando')">Analizando</button>
+            <button type="button" class="chip" @click="ir('candidatos')">Candidatos</button>
+            <button type="button" class="chip" @click="ir('permiso')">Permiso</button>
+            <button type="button" class="chip" @click="ir('baja-confianza')">Baja conf.</button>
+            <button type="button" class="chip" @click="ir('sin-coincidencias')">Sin match</button>
+            <button type="button" class="chip" @click="ir('error-foto')">Error foto</button>
+            <button type="button" class="chip" @click="ir('error-formato')">Error formato</button>
+            <button type="button" class="chip" @click="ir('error-red')">Error red</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Secciones estáticas para previsualizar cada paso sin Alpine -->
+    <hr style="margin: 48px 0; border-color: var(--line)" />
+    <h2 class="text-h2">Pasos estáticos (file://)</h2>
+
+    <section th:fragment="paso-elegir-static" class="foto-modal" style="position:relative;margin:24px 0;max-width:1040px">
+      <header class="foto-modal__head"><h3 class="text-h3" style="margin:0">1 · Elegir</h3><span class="badge-ejemplo">PRÓXIMAMENTE</span></header>
+      <div class="alert alert--warm" style="margin:0 24px 16px"><p style="margin:0;font-size:14px">Esta función todavía no está disponible. Resultados de ejemplo.</p></div>
+      <div class="foto-step">
+        <div class="seg" style="margin-bottom:12px"><button type="button" aria-pressed="true">Esfera de frente</button><button type="button" aria-pressed="false">Tapa trasera</button></div>
+        <div class="foto-viewfinder" style="max-width:360px"><div class="foto-viewfinder__frame"></div><div class="foto-viewfinder__guide"></div></div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button type="button" class="btn btn-primary" disabled aria-disabled="true">Subir foto</button>
+          <button type="button" class="btn btn-outline" disabled aria-disabled="true">Sacar foto</button>
+        </div>
+        <p class="text-cap" style="color:var(--dim)">Disponible pronto</p>
+      </div>
+    </section>
+
+    <section class="foto-modal" style="position:relative;margin:24px 0;max-width:1040px">
+      <header class="foto-modal__head"><h3 class="text-h3" style="margin:0">5 · Candidatos</h3><span class="badge-ejemplo">PRÓXIMAMENTE</span></header>
+      <div class="foto-step">
+        <ul class="foto-cands">
+          <li class="foto-cand foto-cand--best">
+            <img src="../../static/img/foto/candidato-srpd55.svg" alt="" width="56" height="56"/>
+            <div style="flex:1"><strong>Seiko 5 Sports</strong><p class="font-mono text-sm" style="margin:0">SRPD55K1 · 4R36</p><div class="foto-pct"><span style="width:94%"></span></div><span class="font-mono text-sm">94 %</span></div>
+            <a class="btn btn-primary" href="../pages/index.html#ficha">Es este</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </body>
+</html>

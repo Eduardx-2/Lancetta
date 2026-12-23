@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fragmento · Visor · Lancetta</title>
+    <link rel="stylesheet" href="../../static/css/app.css" th:href="@{/css/app.css}" />
+    <script src="../../static/js/tema.js" th:src="@{/js/tema.js}"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../../static/js/visor/vendor/three.module.js",
+          "three/addons/": "../../static/js/visor/vendor/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body style="padding: 16px; background: var(--bg)">
+    <p class="eyebrow" style="margin-bottom: 12px">FRAGMENTO · VISOR · DATOS DE EJEMPLO</p>
+
+    <section th:fragment="visor" class="visor" id="visor-4r36" aria-label="Despiece del 4R36">
+      <header class="visor__head">
+        <button type="button" class="btn btn-ghost" data-visor-back style="min-height: 44px">‹ Ficha</button>
+        <div>
+          <h2 class="text-h3" style="margin: 0">Despiece del 4R36</h2>
+          <p class="text-sm" style="margin: 0; color: var(--text-2)">Seiko 5 Sports · SRPD55K1</p>
+        </div>
+        <div class="visor__tabs" role="tablist" aria-label="Vista del despiece">
+          <button type="button" role="tab" class="chip chip--selected" data-visor-tab="3d" aria-selected="true">3D</button>
+          <button type="button" role="tab" class="chip" data-visor-tab="2d" aria-selected="false">2D</button>
+        </div>
+        <button type="button" class="btn-icon" data-panel-close aria-label="Cerrar visor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <div
+        class="visor__island"
+        data-lancetta-visor
+        data-glb=""
+        data-svg="../../static/img/despieces/4r36.svg"
+        th:attr="data-svg=@{/img/despieces/4r36.svg}"
+      >
+        <div class="visor__layout">
+          <div class="visor__stage">
+            <div class="chips-row visor__parts" role="toolbar" aria-label="Piezas del movimiento">
+              <button type="button" class="chip chip--mono" data-part-chip="08" aria-pressed="false">08 Rotor</button>
+              <button type="button" class="chip chip--mono chip--selected" data-part-chip="07" aria-pressed="true">07 Puente aut.</button>
+              <button type="button" class="chip chip--mono" data-part-chip="06" aria-pressed="false">06 Barrilete</button>
+              <button type="button" class="chip chip--mono" data-part-chip="05" aria-pressed="false">05 Tren</button>
+              <button type="button" class="chip chip--mono" data-part-chip="04" aria-pressed="false">04 Volante</button>
+              <button type="button" class="chip chip--mono" data-part-chip="03" aria-pressed="false">03 Platina</button>
+              <button type="button" class="chip chip--mono" data-part-chip="02" aria-pressed="false">02 Calendario</button>
+              <button type="button" class="chip chip--mono" data-part-chip="01" aria-pressed="false">01 Tija</button>
+            </div>
+
+            <div class="visor__canvas-wrap" data-visor-canvas style="min-height: 360px"></div>
+
+            <div class="visor__fallback" data-visor-fallback hidden>
+              <button type="button" class="btn btn-outline" disabled aria-disabled="true" aria-describedby="motivo-2d">Despiece no disponible</button>
+              <p id="motivo-2d" class="text-sm" style="color: var(--dim)" data-fallback-reason>Este calibre solo tiene diagrama 2D</p>
+              <div class="alert alert--warm" style="margin: 12px 0">
+                <p style="margin: 0" data-fallback-reason>Vista 2D disponible.</p>
+                <button type="button" class="btn btn-ghost" data-visor-retry-3d style="margin-top: 8px">Reintentar 3D</button>
+              </div>
+              <img src="../../static/img/despieces/4r36.svg" th:src="@{/img/despieces/4r36.svg}" alt="Despiece 2D del calibre 4R36" width="420" height="520" loading="lazy" />
+            </div>
+
+            <div class="visor__loading" data-visor-loading hidden>
+              <p class="eyebrow">Cargando 3D…</p>
+              <progress data-visor-progress max="100" value="0" style="width: 100%; height: 8px"></progress>
+              <p class="font-mono text-sm" data-visor-progress-text>0,0 de 2,4 MB</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px">
+                <button type="button" class="btn btn-ghost" data-visor-cancel>Cancelar</button>
+                <button type="button" class="btn btn-outline" data-visor-to-2d>Ver 2D ahora</button>
+              </div>
+            </div>
+
+            <div class="visor__controls">
+              <button type="button" class="btn-icon" data-visor-reset aria-label="Reiniciar vista">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              </button>
+              <button type="button" class="btn-icon" data-visor-zoom="in" aria-label="Acercar">+</button>
+              <button type="button" class="btn-icon" data-visor-zoom="out" aria-label="Alejar">−</button>
+              <label class="visor__slider">
+                <span class="text-sm">Separar capas</span>
+                <input type="range" min="0" max="100" value="85" step="5" data-visor-slider aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" aria-valuetext="85 por ciento separado" />
+                <span class="font-mono text-sm" data-visor-slider-val>85 %</span>
+              </label>
+            </div>
+            <p class="text-cap" style="color: var(--dim); margin: 8px 0 0">
+              Atajos: flechas giran · + / − acercan · 0 reinicia. La lista de piezas es la interfaz accesible.
+            </p>
+          </div>
+
+          <aside class="visor__detail" aria-live="polite">
+            <!-- Pieza 07 -->
+            <div data-part-detail="07">
+              <p class="eyebrow">Pieza 07 de 08 · Ruedas de inversión</p>
+              <h3 class="text-h2" style="margin: 4px 0 12px">Puente automático</h3>
+              <p class="part-code font-mono">EJ-4R36-0212 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+              <p style="color: var(--text-2); font-size: 15px">
+                Sostiene el rotor y las dos ruedas de inversión que transmiten la carga al barrilete.
+              </p>
+
+              <h4 class="text-sm" style="margin: 20px 0 10px; font-weight: 700">Calibres compatibles</h4>
+              <p class="text-cap" style="color: var(--copper); margin-bottom: 10px">Compatible en la mayoría de piezas (verificar por código). Nunca 100 % intercambiable.</p>
+              <ul class="compat-list">
+                <li>
+                  <span class="font-mono">4R36</span>
+                  <span class="text-sm" style="color: var(--text-2)">Pieza original</span>
+                  <span class="badge-cov badge-cov--3d" style="height: 24px">Sí</span>
+                </li>
+                <li>
+                  <span class="font-mono">NH36</span>
+                  <span class="text-sm" style="color: var(--text-2)">Misma familia, equivale al 4R36 con día</span>
+                  <span class="badge-cov badge-cov--2d" style="height: 24px">Verificar</span>
+                </li>
+                <li>
+                  <span class="font-mono">4R35</span>
+                  <span class="text-sm" style="color: var(--text-2)">Misma familia, solo fecha</span>
+                  <span class="badge-cov badge-cov--2d" style="height: 24px">Verificar</span>
+                </li>
+                <li>
+                  <span class="font-mono">NH35</span>
+                  <span class="text-sm" style="color: var(--text-2)">Misma familia, solo fecha</span>
+                  <span class="badge-cov badge-cov--2d" style="height: 24px">Verificar</span>
+                </li>
+                <li>
+                  <span class="font-mono">7S26</span>
+                  <span class="text-sm" style="color: var(--text-2)">Otra familia, no es intercambiable</span>
+                  <span class="badge-cov" style="height: 24px; background: var(--bad-bg); color: var(--bad)">No</span>
+                </li>
+              </ul>
+
+              <h4 class="text-sm" style="margin: 20px 0 10px; font-weight: 700">Dónde se consigue <span class="badge-ejemplo">DATOS DE EJEMPLO</span></h4>
+              <ul class="offers-list">
+                <li>
+                  <div>
+                    <strong>Tienda Relojera Demo</strong>
+                    <p class="text-cap" style="margin: 0; color: var(--dim)">Tienda · Nuevo · Envío gratis</p>
+                  </div>
+                  <span class="font-mono">US$ 21,50</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Repuestos Tictac (demo)</strong>
+                    <p class="text-cap" style="margin: 0; color: var(--dim)">Tienda · Nuevo</p>
+                  </div>
+                  <span class="font-mono">US$ 24,90</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Taller Aguja Ejemplo</strong>
+                    <p class="text-cap" style="margin: 0; color: var(--dim)">Taller · Usado revisado</p>
+                  </div>
+                  <span class="font-mono">US$ 17,00</span>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 12px">Ver todas las ofertas de esta pieza</button>
+            </div>
+
+            <!-- Otras piezas (resumen) -->
+            <div data-part-detail="08" hidden>
+              <p class="eyebrow">Pieza 08 de 08 · Carga automática</p>
+              <h3 class="text-h2">Rotor</h3>
+              <p class="part-code font-mono">EJ-4R36-0108 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+              <p style="color: var(--text-2)">Masa oscilante que carga el barrilete con el movimiento de la muñeca.</p>
+            </div>
+            <div data-part-detail="06" hidden>
+              <p class="eyebrow">Pieza 06 de 08 · Energía</p>
+              <h3 class="text-h2">Barrilete</h3>
+              <p class="part-code font-mono">EJ-4R36-0306 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+              <p style="color: var(--text-2)">Almacena la energía del muelle real.</p>
+            </div>
+            <div data-part-detail="05" hidden>
+              <p class="eyebrow">Pieza 05 de 08 · Transmisión</p>
+              <h3 class="text-h2">Tren de engranajes</h3>
+              <p class="part-code font-mono">EJ-4R36-0405 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+            </div>
+            <div data-part-detail="04" hidden>
+              <p class="eyebrow">Pieza 04 de 08 · Regulación</p>
+              <h3 class="text-h2">Volante / escape</h3>
+              <p class="part-code font-mono">EJ-4R36-0504 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+            </div>
+            <div data-part-detail="03" hidden>
+              <p class="eyebrow">Pieza 03 de 08 · Base</p>
+              <h3 class="text-h2">Platina</h3>
+              <p class="part-code font-mono">EJ-4R36-0603 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+            </div>
+            <div data-part-detail="02" hidden>
+              <p class="eyebrow">Pieza 02 de 08 · Calendario</p>
+              <h3 class="text-h2">Calendario</h3>
+              <p class="part-code font-mono">EJ-4R36-0702 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+            </div>
+            <div data-part-detail="01" hidden>
+              <p class="eyebrow">Pieza 01 de 08 · Cuerda</p>
+              <h3 class="text-h2">Tija / cuerda</h3>
+              <p class="part-code font-mono">EJ-4R36-0801 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visor 2D · 7S26 -->
+    <section th:fragment="visor-2d" class="visor" style="margin-top: 48px" aria-label="Despiece 2D del 7S26">
+      <header class="visor__head">
+        <button type="button" class="btn btn-ghost" data-visor-back>‹ Ficha</button>
+        <div>
+          <h2 class="text-h3" style="margin: 0">Despiece del 7S26</h2>
+          <p class="text-sm" style="margin: 0; color: var(--text-2)">Seiko Diver 200 m · SKX007K2</p>
+        </div>
+        <div class="visor__tabs">
+          <button type="button" class="chip" disabled aria-disabled="true" aria-describedby="no3d-7s">3D</button>
+          <button type="button" class="chip chip--selected" aria-selected="true">2D</button>
+        </div>
+      </header>
+      <p id="no3d-7s" class="sr-only">Este calibre solo tiene diagrama 2D</p>
+      <div class="alert alert--warm" style="margin-bottom: 16px">
+        <p style="margin: 0"><strong>Vista 2D disponible · 3D en preparación.</strong> Esto no es un error: el 7S26 todavía no tiene modelo 3D.</p>
+      </div>
+      <div class="visor__layout">
+        <div>
+          <img src="../../static/img/despieces/7s26.svg" th:src="@{/img/despieces/7s26.svg}" alt="Despiece 2D del calibre 7S26" width="420" height="520" />
+        </div>
+        <aside class="visor__detail">
+          <p class="eyebrow">Pieza 04 de 08 · Regulación</p>
+          <h3 class="text-h2">Volante / escape</h3>
+          <p class="part-code font-mono">EJ-7S26-0562 <span class="text-cap" style="color: var(--dim)">código de ejemplo</span></p>
+          <h4 class="text-sm" style="margin: 20px 0 10px; font-weight: 700">Calibres compatibles</h4>
+          <ul class="compat-list">
+            <li><span class="font-mono">7S26</span><span class="text-sm">Pieza original</span><span class="badge-cov badge-cov--3d" style="height:24px">Sí</span></li>
+            <li><span class="font-mono">7S36</span><span class="text-sm">Familia cercana</span><span class="badge-cov badge-cov--2d" style="height:24px">Verificar</span></li>
+            <li><span class="font-mono">4R36</span><span class="text-sm">Otra familia</span><span class="badge-cov" style="height:24px;background:var(--bad-bg);color:var(--bad)">No</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Compatibilidad ETA / Sellita -->
+    <section th:fragment="visor-eta" class="visor" style="margin-top: 48px" aria-label="Compatibilidad 2824-2">
+      <header class="visor__head">
+        <div>
+          <h2 class="text-h3" style="margin: 0">Despiece del 2824-2</h2>
+          <p class="text-sm" style="margin: 0; color: var(--text-2)">Valcour Régate 42 · VC-RG42 · DATOS DE EJEMPLO</p>
+        </div>
+      </header>
+      <div class="alert alert--warm">
+        <p style="margin: 0"><strong>Compatible en la mayoría de piezas (verificar por código).</strong> ETA 2824-2 y SW200-1 no son 100 % intercambiables.</p>
+      </div>
+      <ul class="compat-list" style="max-width: 480px; margin-top: 16px">
+        <li><span class="font-mono">2824-2</span><span class="text-sm">Original</span><span class="badge-cov badge-cov--3d" style="height:24px">Sí</span></li>
+        <li><span class="font-mono">SW200-1</span><span class="text-sm">Verificar por código</span><span class="badge-cov badge-cov--2d" style="height:24px">Verificar</span></li>
+      </ul>
+    </section>
+  </body>
+</html>

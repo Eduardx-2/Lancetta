@@ -1,0 +1,75 @@
+{
+  "$nota": "DATOS DE EJEMPLO · no son inventarios reales",
+  "consulta": "azul automático 42mm",
+  "total": 42,
+  "relojes": [
+    {
+      "id": "SRPD55K1",
+      "marca": "Seiko",
+      "nombre": "5 Sports",
+      "referencia": "SRPD55K1",
+      "calibre": "4R36",
+      "cobertura": "3d",
+      "color": "Azul",
+      "diametro": "42 mm",
+      "movimiento": "Automático",
+      "coincide": "3 de 3"
+    },
+    {
+      "id": "SKX007K2",
+      "marca": "Seiko",
+      "nombre": "Diver 200 m",
+      "referencia": "SKX007K2",
+      "calibre": "7S26",
+      "cobertura": "2d",
+      "color": "Negro",
+      "diametro": "42 mm",
+      "movimiento": "Automático",
+      "coincide": "2 de 3"
+    },
+    {
+      "id": "MAREA-D42",
+      "marca": "Marea",
+      "nombre": "Diver 42",
+      "referencia": "MR-D42-BL",
+      "calibre": "NH35",
+      "cobertura": "3d",
+      "color": "Azul",
+      "diametro": "42 mm",
+      "movimiento": "Automático",
+      "coincide": "3 de 3",
+      "ejemplo": true
+    },
+    {
+      "id": "VALCOUR-R42",
+      "marca": "Valcour",
+      "nombre": "Régate 42",
+      "referencia": "VC-RG42",
+      "calibre": "2824-2",
+      "cobertura": "3d",
+      "color": "Azul",
+      "diametro": "42 mm",
+      "movimiento": "Automático",
+      "coincide": "3 de 3",
+      "ejemplo": true
+    },
+    {
+      "id": "SNZH55",
+      "marca": "Seiko",
+      "nombre": "5 Sports",
+      "referencia": "SNZH55",
+      "calibre": "7S36",
+      "cobertura": "none",
+      "color": "Negro",
+      "diametro": "42 mm",
+      "movimiento": "Automático",
+      "coincide": "2 de 3"
+    }
+  ],
+  "calibresPopulares": [
+    { "codigo": "4R36", "label": "Seiko 5 Sports", "count": 7, "cobertura": "3d" },
+    { "codigo": "7S26", "label": "Seiko Diver", "count": 5, "cobertura": "2d" },
+    { "codigo": "NH35", "label": "Microbrands", "count": 6, "cobertura": "3d" },
+    { "codigo": "2824-2", "label": "ETA · Sellita SW200-1", "count": 5, "cobertura": "3d" }
+  ]
+}

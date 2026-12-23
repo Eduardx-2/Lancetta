@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fragmento · Filtros · Lancetta</title>
+    <link rel="stylesheet" href="../../static/css/app.css" th:href="@{/css/app.css}" />
+    <script src="../../static/js/tema.js" th:src="@{/js/tema.js}"></script>
+  </head>
+  <body style="padding: 24px; max-width: 320px">
+    <p class="eyebrow" style="margin-bottom: 16px">FRAGMENTO · FILTROS · DATOS DE EJEMPLO</p>
+
+    <!-- Facetas escritorio -->
+    <aside
+      class="facets"
+      th:fragment="facetas"
+      id="facetas"
+      aria-label="Filtros"
+      style="display: block"
+      hx-swap-oob="true"
+    >
+      <form
+        action="../pages/index.html#resultados"
+        method="get"
+        th:action="@{/buscar}"
+        hx-get="/buscar"
+        hx-target="#resultados-live"
+        hx-push-url="true"
+        hx-include="[name='q']"
+      >
+        <fieldset>
+          <legend>Marca</legend>
+          <div class="facet-row">
+            <input type="checkbox" id="f-seiko" name="marca" value="seiko" checked />
+            <label for="f-seiko">Seiko</label>
+            <span class="count" id="c-marca-seiko">(24)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-casio" name="marca" value="casio" />
+            <label for="f-casio">Casio</label>
+            <span class="count">(11)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-otras" name="marca" value="otras" />
+            <label for="f-otras">Otras marcas</label>
+            <span class="count">(7)</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Color de esfera</legend>
+          <div class="facet-row">
+            <input type="checkbox" id="f-azul" name="color" value="azul" checked />
+            <span class="swatch" style="background: #2b4a7a" aria-hidden="true"></span>
+            <label for="f-azul">Azul</label>
+            <span class="count">(12)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-negro" name="color" value="negro" />
+            <span class="swatch" style="background: #1a1a1a" aria-hidden="true"></span>
+            <label for="f-negro">Negro</label>
+            <span class="count">(14)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-verde" name="color" value="verde" />
+            <span class="swatch" style="background: #3b561c" aria-hidden="true"></span>
+            <label for="f-verde">Verde</label>
+            <span class="count">(5)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-gris" name="color" value="gris" />
+            <span class="swatch" style="background: #6e5441" aria-hidden="true"></span>
+            <label for="f-gris">Gris</label>
+            <span class="count">(6)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-otros-color" name="color" value="otros" />
+            <span class="swatch" style="background: var(--surface-3)" aria-hidden="true"></span>
+            <label for="f-otros-color">Otros</label>
+            <span class="count">(5)</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Movimiento</legend>
+          <div class="facet-row">
+            <input type="checkbox" id="f-auto" name="movimiento" value="automatico" checked />
+            <label for="f-auto">Automático</label>
+            <span class="count">(30)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-cuarzo" name="movimiento" value="cuarzo" />
+            <label for="f-cuarzo">Cuarzo</label>
+            <span class="count">(9)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-manual" name="movimiento" value="manual" />
+            <label for="f-manual">Manual</label>
+            <span class="count">(3)</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Calibre</legend>
+          <div class="facet-row">
+            <input type="checkbox" id="f-4r36" name="calibre" value="4R36" />
+            <label for="f-4r36" class="font-mono">4R36</label>
+            <span class="count">(7)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-7s26" name="calibre" value="7S26" />
+            <label for="f-7s26" class="font-mono">7S26</label>
+            <span class="count">(5)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-nh35" name="calibre" value="NH35" />
+            <label for="f-nh35" class="font-mono">NH35</label>
+            <span class="count">(6)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-2824" name="calibre" value="2824-2" />
+            <label for="f-2824" class="font-mono">2824-2</label>
+            <span class="count">(3)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-sw200" name="calibre" value="SW200-1" />
+            <label for="f-sw200" class="font-mono">SW200-1</label>
+            <span class="count">(2)</span>
+          </div>
+          <button type="button" class="facets__more">Ver 12 más</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Despiece</legend>
+          <div class="facet-row">
+            <input type="checkbox" id="f-3d" name="despiece" value="3d" />
+            <label for="f-3d">3D</label>
+            <span class="count">(18)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-2d" name="despiece" value="2d" />
+            <label for="f-2d">Solo 2D</label>
+            <span class="count">(9)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-none" name="despiece" value="none" />
+            <label for="f-none">Sin despiece</label>
+            <span class="count">(15)</span>
+          </div>
+          <div class="facet-row">
+            <input type="checkbox" id="f-cero" name="despiece" value="vacio" disabled />
+            <label for="f-cero">Sin cobertura</label>
+            <span class="count">(0)</span>
+          </div>
+        </fieldset>
+      </form>
+    </aside>
+
+    <!-- Chips + botón filtros (móvil) -->
+    <div class="mobile-filters" th:fragment="chips-movil" style="display: flex; max-width: 390px">
+      <button type="button" class="btn btn-outline" style="min-height: 40px; font-size: 14px" aria-haspopup="dialog" aria-controls="hoja-filtros">
+        Filtros · 3
+      </button>
+      <button type="button" class="chip chip--applied" aria-label="Quitar filtro Color: Azul">
+        Azul <span class="chip__x" aria-hidden="true">✕</span>
+      </button>
+      <button type="button" class="chip chip--applied" aria-label="Quitar filtro Movimiento: Automático">
+        Automático <span class="chip__x" aria-hidden="true">✕</span>
+      </button>
+      <button type="button" class="chip chip--applied" aria-label="Quitar filtro Diámetro: 42 mm">
+        42 mm <span class="chip__x" aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <!-- Hoja inferior filtros (preview) -->
+    <div th:fragment="hoja-filtros" id="hoja-filtros-preview" style="margin-top: 32px; position: relative; border: 1px dashed var(--line); border-radius: 14px; padding: 8px">
+      <p class="text-cap" style="color: var(--dim); margin-bottom: 8px">Preview hoja móvil</p>
+      <div class="sheet" style="position: relative; inset: auto; box-shadow: none; max-height: none" role="dialog" aria-label="Filtros" aria-modal="false">
+        <div class="sheet__handle" aria-hidden="true"></div>
+        <h2 class="text-h3" style="margin: 0 0 16px">Filtros</h2>
+        <fieldset style="border: 0; padding: 0; margin: 0 0 16px">
+          <legend class="eyebrow" style="margin-bottom: 8px">Color de esfera</legend>
+          <div class="facet-row">
+            <input type="checkbox" id="mf-azul" checked />
+            <span class="swatch" style="background: #2b4a7a"></span>
+            <label for="mf-azul">Azul</label>
+            <span class="count">(12)</span>
+          </div>
+        </fieldset>
+        <div class="sheet__footer">
+          <button type="button" class="btn btn-primary" style="width: 100%">Ver 42 resultados</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

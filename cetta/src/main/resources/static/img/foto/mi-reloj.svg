@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Foto de ejemplo de esfera azul">
+  <rect width="320" height="320" fill="#1A110B"/>
+  <circle cx="160" cy="160" r="118" fill="#2B4A7A"/>
+  <circle cx="160" cy="160" r="108" fill="none" stroke="#E5A672" stroke-width="6"/>
+  <circle cx="160" cy="160" r="6" fill="#FAF3E6"/>
+  <path d="M160 70v90l48 28" stroke="#FAF3E6" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <g fill="#FAF3E6" font-family="Figtree,sans-serif" font-size="14" text-anchor="middle">
+    <text x="160" y="112">12</text>
+    <text x="208" y="164">3</text>
+    <text x="160" y="216">6</text>
+    <text x="112" y="164">9</text>
+  </g>
+  <text x="160" y="300" text-anchor="middle" fill="#BBA286" font-family="Figtree,sans-serif" font-size="12">DATOS DE EJEMPLO · mi-reloj.jpg</text>
+</svg>

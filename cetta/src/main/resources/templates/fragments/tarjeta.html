@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fragmento · Tarjeta · Lancetta</title>
+    <link rel="stylesheet" href="../../static/css/app.css" th:href="@{/css/app.css}" />
+    <script src="../../static/js/tema.js" th:src="@{/js/tema.js}"></script>
+  </head>
+  <body style="padding: 24px; max-width: 720px">
+    <p class="eyebrow" style="margin-bottom: 16px">FRAGMENTO · TARJETA · DATOS DE EJEMPLO</p>
+
+    <!-- SVG reloj genérico (inline, sin CDN) -->
+    <svg th:fragment="svg-reloj" width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true" style="display:none">
+      <circle cx="44" cy="44" r="30" stroke="currentColor" stroke-width="3" opacity=".35"/>
+      <circle cx="44" cy="44" r="24" fill="currentColor" opacity=".08"/>
+      <circle cx="44" cy="44" r="3" fill="currentColor"/>
+      <path d="M44 28v16l10 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Tarjeta: Seiko SRPD55K1 · 3D -->
+    <article class="watch-card" th:fragment="tarjeta-srpd55" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 88 88" fill="none" style="color: var(--copper)">
+          <rect x="36" y="8" width="16" height="10" rx="2" fill="currentColor" opacity=".45"/>
+          <circle cx="44" cy="48" r="28" stroke="currentColor" stroke-width="3"/>
+          <circle cx="44" cy="48" r="22" fill="#2B4A7A" opacity=".85"/>
+          <circle cx="44" cy="48" r="2.5" fill="#FAF3E6"/>
+          <path d="M44 34v14l9 5" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+          <rect x="36" y="78" width="16" height="8" rx="2" fill="currentColor" opacity=".45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="watch-card__brand">Seiko</p>
+        <h3 class="watch-card__name">5 Sports</h3>
+        <div class="watch-card__refs">
+          <span class="watch-card__ref">SRPD55K1</span>
+          <span class="chip chip--calibre">4R36</span>
+        </div>
+        <p class="watch-card__specs">Azul · 42 mm · Automático</p>
+        <p class="watch-card__match">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+          Coincide en 3 de 3
+        </p>
+        <span class="badge-cov badge-cov--3d">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+          3D
+        </span>
+        <div class="watch-card__actions">
+          <a
+            class="btn btn-outline"
+            href="#ficha"
+            th:href="@{/reloj/SRPD55K1}"
+            hx-get="/reloj/SRPD55K1"
+            hx-target="#panel-ficha"
+            hx-swap="innerHTML"
+            >Es este</a
+          >
+          <label class="compare-check">
+            <input type="checkbox" name="comparar" value="SRPD55K1" aria-label="Comparar Seiko 5 Sports SRPD55K1" />
+            Comparar
+          </label>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta: SKX007 · Solo 2D -->
+    <article class="watch-card" th:fragment="tarjeta-skx007" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 88 88" fill="none" style="color: var(--copper)">
+          <rect x="36" y="8" width="16" height="10" rx="2" fill="currentColor" opacity=".45"/>
+          <circle cx="44" cy="48" r="28" stroke="currentColor" stroke-width="3"/>
+          <circle cx="44" cy="48" r="22" fill="#1A1A1A" opacity=".9"/>
+          <circle cx="44" cy="48" r="2.5" fill="#FAF3E6"/>
+          <path d="M44 34v14l9 5" stroke="#E9A03B" stroke-width="2" stroke-linecap="round"/>
+          <rect x="36" y="78" width="16" height="8" rx="2" fill="currentColor" opacity=".45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="watch-card__brand">Seiko</p>
+        <h3 class="watch-card__name">Diver 200 m</h3>
+        <div class="watch-card__refs">
+          <span class="watch-card__ref">SKX007K2</span>
+          <span class="chip chip--calibre">7S26</span>
+        </div>
+        <p class="watch-card__specs">Negro · 42 mm · Automático</p>
+        <p class="watch-card__match">Coincide en 2 de 3</p>
+        <span class="badge-cov badge-cov--2d">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4 10h16"/></svg>
+          Solo 2D
+        </span>
+        <div class="watch-card__actions">
+          <a class="btn btn-outline" href="#ficha" th:href="@{/reloj/SKX007K2}" hx-get="/reloj/SKX007K2" hx-target="#panel-ficha" hx-swap="innerHTML">Es este</a>
+          <label class="compare-check">
+            <input type="checkbox" name="comparar" value="SKX007K2" aria-label="Comparar Seiko Diver 200 m SKX007K2" />
+            Comparar
+          </label>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta: Marea · ejemplo · 3D -->
+    <article class="watch-card" th:fragment="tarjeta-marea" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 88 88" fill="none" style="color: var(--copper)">
+          <rect x="36" y="8" width="16" height="10" rx="2" fill="currentColor" opacity=".45"/>
+          <circle cx="44" cy="48" r="28" stroke="currentColor" stroke-width="3"/>
+          <circle cx="44" cy="48" r="22" fill="#245F8A" opacity=".85"/>
+          <circle cx="44" cy="48" r="2.5" fill="#FAF3E6"/>
+          <path d="M44 34v14l9 5" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+          <rect x="36" y="78" width="16" height="8" rx="2" fill="currentColor" opacity=".45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="watch-card__brand">Marea <span class="watch-card__ejemplo">Marca de ejemplo</span></p>
+        <h3 class="watch-card__name">Diver 42</h3>
+        <div class="watch-card__refs">
+          <span class="watch-card__ref">MR-D42-BL</span>
+          <span class="chip chip--calibre">NH35</span>
+        </div>
+        <p class="watch-card__specs">Azul · 42 mm · Automático</p>
+        <p class="watch-card__match">Coincide en 3 de 3</p>
+        <span class="badge-cov badge-cov--3d">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+          3D
+        </span>
+        <div class="watch-card__actions">
+          <a class="btn btn-outline" href="#ficha" th:href="@{/reloj/MR-D42-BL}" hx-get="/reloj/MR-D42-BL" hx-target="#panel-ficha" hx-swap="innerHTML">Es este</a>
+          <label class="compare-check">
+            <input type="checkbox" name="comparar" value="MR-D42-BL" aria-label="Comparar Marea Diver 42 MR-D42-BL" />
+            Comparar
+          </label>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta: Valcour · ejemplo · 3D · comparar deshabilitado -->
+    <article class="watch-card" th:fragment="tarjeta-valcour" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 88 88" fill="none" style="color: var(--copper)">
+          <rect x="36" y="8" width="16" height="10" rx="2" fill="currentColor" opacity=".45"/>
+          <circle cx="44" cy="48" r="28" stroke="currentColor" stroke-width="3"/>
+          <circle cx="44" cy="48" r="22" fill="#1E3A5F" opacity=".9"/>
+          <circle cx="44" cy="48" r="2.5" fill="#FAF3E6"/>
+          <path d="M44 34v14l9 5" stroke="#E9A03B" stroke-width="2" stroke-linecap="round"/>
+          <rect x="36" y="78" width="16" height="8" rx="2" fill="currentColor" opacity=".45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="watch-card__brand">Valcour <span class="watch-card__ejemplo">Reloj suizo de ejemplo</span></p>
+        <h3 class="watch-card__name">Régate 42</h3>
+        <div class="watch-card__refs">
+          <span class="watch-card__ref">VC-RG42</span>
+          <span class="chip chip--calibre">2824-2</span>
+        </div>
+        <p class="watch-card__specs">Azul · 42 mm · Automático</p>
+        <p class="watch-card__match">Coincide en 3 de 3</p>
+        <span class="badge-cov badge-cov--3d">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+          3D
+        </span>
+        <div class="watch-card__actions">
+          <a class="btn btn-outline" href="#ficha" th:href="@{/reloj/VC-RG42}" hx-get="/reloj/VC-RG42" hx-target="#panel-ficha" hx-swap="innerHTML">Es este</a>
+          <span class="compare-check is-disabled" aria-disabled="true" aria-describedby="tip-max-comparar" tabindex="0" style="position: relative">
+            <input type="checkbox" disabled tabindex="-1" aria-label="Comparar Valcour Régate 42 VC-RG42" />
+            Comparar
+            <span class="tooltip" id="tip-max-comparar" role="tooltip">Máximo 3 relojes. Quitá uno para sumar este.</span>
+          </span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta: SNZH55 · Sin despiece -->
+    <article class="watch-card" th:fragment="tarjeta-snzh55" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 88 88" fill="none" style="color: var(--copper)">
+          <rect x="36" y="8" width="16" height="10" rx="2" fill="currentColor" opacity=".45"/>
+          <circle cx="44" cy="48" r="28" stroke="currentColor" stroke-width="3"/>
+          <circle cx="44" cy="48" r="22" fill="#2A2A2A" opacity=".85"/>
+          <circle cx="44" cy="48" r="2.5" fill="#FAF3E6"/>
+          <path d="M44 34v14l9 5" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+          <rect x="36" y="78" width="16" height="8" rx="2" fill="currentColor" opacity=".45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="watch-card__brand">Seiko</p>
+        <h3 class="watch-card__name">5 Sports</h3>
+        <div class="watch-card__refs">
+          <span class="watch-card__ref">SNZH55</span>
+          <span class="chip chip--calibre">7S36</span>
+        </div>
+        <p class="watch-card__specs">Negro · 42 mm · Automático</p>
+        <p class="watch-card__match">Coincide en 2 de 3</p>
+        <span class="badge-cov badge-cov--none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M6 6l12 12"/></svg>
+          Sin despiece
+        </span>
+        <div class="watch-card__actions">
+          <a class="btn btn-outline" href="#ficha" th:href="@{/reloj/SNZH55}" hx-get="/reloj/SNZH55" hx-target="#panel-ficha" hx-swap="innerHTML">Es este</a>
+          <label class="compare-check">
+            <input type="checkbox" name="comparar" value="SNZH55" aria-label="Comparar Seiko 5 Sports SNZH55" />
+            Comparar
+          </label>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta seleccionada -->
+    <article class="watch-card watch-card--selected" th:fragment="tarjeta-seleccionada" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 88 88" fill="none" style="color: var(--copper)">
+          <rect x="36" y="8" width="16" height="10" rx="2" fill="currentColor" opacity=".45"/>
+          <circle cx="44" cy="48" r="28" stroke="currentColor" stroke-width="3"/>
+          <circle cx="44" cy="48" r="22" fill="#2B4A7A" opacity=".85"/>
+          <circle cx="44" cy="48" r="2.5" fill="#FAF3E6"/>
+          <path d="M44 34v14l9 5" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+          <rect x="36" y="78" width="16" height="8" rx="2" fill="currentColor" opacity=".45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="watch-card__brand">Seiko</p>
+        <h3 class="watch-card__name">5 Sports</h3>
+        <div class="watch-card__refs">
+          <span class="watch-card__ref">SRPD55K1</span>
+          <span class="chip chip--calibre">4R36</span>
+        </div>
+        <p class="watch-card__specs">Azul · 42 mm · Automático</p>
+        <span class="badge-cov badge-cov--3d">3D</span>
+        <div class="watch-card__actions">
+          <span class="btn btn-outline" aria-current="true" style="pointer-events: none">Viendo este</span>
+          <label class="compare-check">
+            <input type="checkbox" checked name="comparar" value="SRPD55K1" aria-label="Comparar Seiko 5 Sports SRPD55K1" />
+            Comparar
+          </label>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>

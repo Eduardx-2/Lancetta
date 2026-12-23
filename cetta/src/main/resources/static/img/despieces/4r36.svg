@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" role="img" aria-labelledby="t4r d4r">
+  <title id="t4r">Despiece 2D del calibre 4R36</title>
+  <desc id="d4r">Diagrama lateral con ocho capas numeradas del rotor a la tija.</desc>
+  <rect width="420" height="520" fill="#FFFBF3"/>
+  <g fill="none" stroke="#8F4E22" stroke-width="2">
+    <ellipse cx="160" cy="48" rx="70" ry="14" fill="#E5A672" fill-opacity=".5" stroke="#8F4E22"/>
+    <ellipse cx="160" cy="98" rx="62" ry="12" fill="#8F4E22" fill-opacity=".35"/>
+    <ellipse cx="160" cy="148" rx="48" ry="18" fill="#B3431B" fill-opacity=".4"/>
+    <ellipse cx="160" cy="208" rx="58" ry="14" fill="#E9A03B" fill-opacity=".45"/>
+    <ellipse cx="160" cy="258" rx="32" ry="12" fill="#8F4E22" fill-opacity=".4"/>
+    <ellipse cx="160" cy="308" rx="78" ry="14" fill="#2B1B10" fill-opacity=".25"/>
+    <ellipse cx="160" cy="358" rx="68" ry="12" fill="#E5A672" fill-opacity=".4"/>
+    <rect x="148" y="400" width="24" height="56" rx="6" fill="#B3431B" fill-opacity=".45"/>
+  </g>
+  <g font-family="DM Mono, monospace" font-size="13" fill="#8F4E22">
+    <line x1="230" y1="48" x2="300" y2="48" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="52">08 Rotor</text>
+    <line x1="222" y1="98" x2="300" y2="98" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="102">07 Puente aut.</text>
+    <line x1="210" y1="148" x2="300" y2="148" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="152">06 Barrilete</text>
+    <line x1="220" y1="208" x2="300" y2="208" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="212">05 Tren</text>
+    <line x1="196" y1="258" x2="300" y2="258" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="262">04 Volante</text>
+    <line x1="240" y1="308" x2="300" y2="308" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="312">03 Platina</text>
+    <line x1="230" y1="358" x2="300" y2="358" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="362">02 Calendario</text>
+    <line x1="180" y1="428" x2="300" y2="428" stroke="#9C7B58" stroke-dasharray="3 3"/>
+    <text x="308" y="432">01 Tija</text>
+  </g>
+</svg>

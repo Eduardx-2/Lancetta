@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es-AR" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(titulo, contenido)">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title th:text="${titulo}">Lancetta · layout base</title>
+    <meta name="description" content="Buscá por marca, referencia, calibre o serial. Despiece 3D del movimiento." />
+    <link rel="icon" type="image/svg+xml" href="../../static/img/marca/favicon.svg" th:href="@{/img/marca/favicon.svg}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../static/img/marca/favicon-32.png" th:href="@{/img/marca/favicon-32.png}" />
+    <link rel="apple-touch-icon" href="../../static/img/marca/favicon-180.png" th:href="@{/img/marca/favicon-180.png}" />
+    <link rel="stylesheet" href="../../static/css/app.css" th:href="@{/css/app.css}" />
+    <script src="../../static/js/tema.js" th:src="@{/js/tema.js}"></script>
+    <script type="importmap" th:inline="none">
+      {
+        "imports": {
+          "three": "/js/visor/vendor/three.module.js",
+          "three/addons/": "/js/visor/vendor/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body x-data="comparar()">
+    <a class="skip-link" href="#contenido" th:fragment="saltar">Saltar al contenido</a>
+
+    <header class="site-header" th:fragment="cabecera" role="banner">
+      <a class="logo-block" href="../pages/index.html#inicio" th:href="@{/}" aria-label="Lancetta, inicio">
+        <img
+          src="../../static/img/marca/lancetta-logo-oscuro.svg"
+          th:src="@{/img/marca/lancetta-logo-oscuro.svg}"
+          alt="Lancetta"
+          width="150"
+          height="52"
+        />
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="../pages/acerca.html" th:href="@{/acerca}">Cómo buscar</a>
+        <span class="badge-ejemplo" title="Los datos de esta pantalla son de ejemplo">DATOS DE EJEMPLO</span>
+        <button type="button" class="btn-icon" data-tema-toggle aria-pressed="false" aria-label="Pasar a modo oscuro">
+          <svg data-icon-moon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5Z" />
+          </svg>
+          <svg data-icon-sun hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido" class="page-shell" th:insert="${contenido}">
+      <p class="eyebrow">LAYOUT BASE</p>
+      <h1 class="text-h2">Fragmentos de cabecera y pie</h1>
+      <p style="color: var(--text-2)">Abrí la app en <code>/</code> para ver la página de inicio.</p>
+    </main>
+
+    <footer class="site-footer" th:fragment="pie" role="contentinfo">
+      <div class="site-footer__inner">
+        <a class="logo-block" href="../pages/index.html#inicio" th:href="@{/}" aria-label="Lancetta, inicio">
+          <img
+            src="../../static/img/marca/lancetta-logo-oscuro.svg"
+            th:src="@{/img/marca/lancetta-logo-oscuro.svg}"
+            alt="Lancetta"
+            width="120"
+            height="41"
+          />
+        </a>
+        <nav aria-label="Pie de página">
+          <a href="../pages/acerca.html" th:href="@{/acerca}">Acerca</a>
+          <a href="../pages/acerca.html#como-buscar" th:href="@{/acerca#como-buscar}">Cómo buscar</a>
+          <a href="../pages/acerca.html#privacidad" th:href="@{/acerca#privacidad}">Privacidad</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer src="../../static/js/htmx.min.js" th:src="@{/js/htmx.min.js}"></script>
+    <script defer src="../../static/js/panel.js" th:src="@{/js/panel.js}"></script>
+    <script defer src="../../static/js/comparar.js" th:src="@{/js/comparar.js}"></script>
+    <script defer src="../../static/js/modal-foto.js" th:src="@{/js/modal-foto.js}"></script>
+    <script defer src="../../static/js/alpine.min.js" th:src="@{/js/alpine.min.js}"></script>
+    <script defer src="../../static/js/visor/montar.js" th:src="@{/js/visor/montar.js}"></script>
+  </body>
+</html>

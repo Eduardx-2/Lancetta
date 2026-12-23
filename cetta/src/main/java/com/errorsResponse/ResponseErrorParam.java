@@ -1,0 +1,27 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.errorsResponse;
+
+/**
+ *
+ * @author eduardx_2
+ */
+public class ResponseErrorParam extends Exception{
+    
+    public static class ParamingChecking extends Exception{
+        public ParamingChecking(String message){
+            super(message);
+        }
+    }
+    
+    public static class LongitudeErroring extends Exception{
+        private int codeError;
+        public LongitudeErroring(String p, int codeError){
+            super(p);
+            this.codeError = codeError;
+        }
+        
+    }
+}

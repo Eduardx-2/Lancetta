@@ -1,0 +1,91 @@
+# Build & Maven
+target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+!gradle-wrapper.jar
+
+# Secretos, variables de entorno y perfiles locales
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+*secret*.properties
+*secret*.yml
+*secret*.yaml
+application-local.properties
+application-local.yml
+application-local.yaml
+application-dev-local.properties
+application-prod.properties
+application-prod.yml
+application-prod.yaml
+.pgpass
+
+# Certificados, llaves y keystores
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+
+# Bases de datos locales, dumps y respaldos
+*.dump
+*.bak
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.sql.zst
+pgdata/
+
+# Logs y archivos temporales
+*.log
+logs/
+tmp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Herramientas de IA e IDEs
+.cursor/
+.claude/
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Node / frontend local (si se llegara a generar)
+node_modules/
+
+# Documentación autogenerada y SO
+HELP.md
+.DS_Store
+Thumbs.db

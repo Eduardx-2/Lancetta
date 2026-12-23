@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Miniatura Seiko SRPD55K1">
+  <rect width="96" height="96" rx="14" fill="#F4E8D3"/>
+  <circle cx="48" cy="50" r="28" fill="#2B4A7A" stroke="#8F4E22" stroke-width="3"/>
+  <circle cx="48" cy="50" r="3" fill="#FAF3E6"/>
+  <path d="M48 32v18l12 7" stroke="#FAF3E6" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="40" y="14" width="16" height="10" rx="2" fill="#8F4E22" opacity=".5"/>
+</svg>
