@@ -20,13 +20,14 @@ public class InputCheck {
     private final Trie trie;
     //si no hay texto retorna true
     private static boolean valueParam(String p){
-       return p == null || p.isEmpty();
+       return p == null || p.isBlank();
     }
     
     public InputCheck(){
         this.trie = Trie.builder()
                 .addKeyword("SELECT")
                 .addKeyword("DROP TABLE")
+                .ignoreCase()
                 .build();
     }
     
@@ -34,15 +35,18 @@ public class InputCheck {
     
     public boolean CheckingInput(String input) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking{
         if(valueParam(input)){
-           throw new ResponseErrorParam.LongitudeErroring("Campo de busqueda Vacio",304);
-        }else{ 
-            var result = trie.parseText(input);
-            if(result.isEmpty()){
-                throw new ResponseErrorParam.ParamingChecking("Campo de busqueda no valido.");
-            }else{
-                return result.isEmpty();
-            }
+           throw new ResponseErrorParam.LongitudeErroring("Campo de busqueda Vacio",400);
+        } 
+        var result = trie.parseText(input);
+        
+        System.out.println(result.isEmpty());
+        if(!result.isEmpty()){
+            throw new ResponseErrorParam.ParamingChecking("Campo de busqueda no valido.");
         }
+       
+        return true;
+            
+        
         
         //Systelem.out.println(Arrays.toString(parts_check));
     }

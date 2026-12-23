@@ -10,12 +10,14 @@ package com.errorsResponse;
  */
 public class ResponseErrorParam extends Exception{
     
+    //muestra el mensaje de error; cuando se encuentra un patron de ataque
     public static class ParamingChecking extends Exception{
         public ParamingChecking(String message){
             super(message);
         }
     }
     
+    //Longitud error, cuando hay un error en el paramtro: q= vacio
     public static class LongitudeErroring extends Exception{
         private int codeError;
         public LongitudeErroring(String p, int codeError){

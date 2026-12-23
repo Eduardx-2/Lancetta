@@ -17,6 +17,8 @@ import com.errorsResponse.ResponseErrorParam;
 @Controller
 public class Pages {
     
+    //private static final InputCheck n = new InputCheck();
+    
     @GetMapping("/index")
     public String index(){
         return "pages/index";
@@ -29,11 +31,9 @@ public class Pages {
     
     
     @GetMapping("/buscar")
-    public String buscarReloj(@RequestParam("q") String paramSearch) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking{
+    public String buscarReloj(@RequestParam(name = "q",required = true) String paramSearch) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking{
         InputCheck n = new InputCheck();
-        if(n.CheckingInput(paramSearch)){
-            return "fragments/resultados";
-        }
+        System.out.println(n.CheckingInput(paramSearch));
         return "fragments/resultados";
        
     }

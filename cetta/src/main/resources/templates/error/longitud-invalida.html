@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html
+  lang="es-AR"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/base :: layout('Lancetta · Búsqueda no válida', ~{::main})}"
+>
+  <th:block th:fragment="main">
+    <div th:replace="~{fragments/errores :: longitud-invalida}"></div>
+  </th:block>
+</html>

@@ -1237,6 +1237,61 @@ img {
   margin: 0 0 24px;
 }
 
+/* ── Errores de búsqueda ── */
+.error-busqueda {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 32px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-tarjeta);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .error-busqueda {
+    padding: 40px 32px;
+  }
+}
+.error-busqueda__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  color: var(--warn);
+}
+.error-busqueda--alerta .error-busqueda__icon {
+  color: var(--bad);
+}
+.error-busqueda__badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.error-busqueda--alerta .error-busqueda__badge {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.error-busqueda__titulo {
+  margin: 12px 0 8px;
+  font-size: 25px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.error-busqueda__texto {
+  max-width: 52ch;
+  margin: 0 auto 24px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
 .alert {
   display: flex;
   gap: 12px;
