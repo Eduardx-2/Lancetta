@@ -20,6 +20,11 @@ public class ResponseErrorParam extends Exception{
     //Longitud error, cuando hay un error en el paramtro: q= vacio
     public static class LongitudeErroring extends Exception{
         private int codeError;
+
+        public void setCodeError(int codeError) {
+            this.codeError = codeError;
+        }
+        
         public LongitudeErroring(String p, int codeError){
             super(p);
             this.codeError = codeError;

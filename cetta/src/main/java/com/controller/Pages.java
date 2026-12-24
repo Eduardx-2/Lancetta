@@ -33,7 +33,10 @@ public class Pages {
     @GetMapping("/buscar")
     public String buscarReloj(@RequestParam(name = "q",required = true) String paramSearch) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking{
         InputCheck n = new InputCheck();
-        System.out.println(n.CheckingInput(paramSearch));
+        if(!n.CheckingInput(paramSearch)){
+            throw new ResponseErrorParam.ParamingChecking("Campo de busqueda no valido.");
+        }
+        
         return "fragments/resultados";
        
     }

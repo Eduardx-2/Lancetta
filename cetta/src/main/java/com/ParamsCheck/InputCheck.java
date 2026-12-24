@@ -25,9 +25,10 @@ public class InputCheck {
     
     public InputCheck(){
         this.trie = Trie.builder()
+                .ignoreCase()
+                .onlyWholeWords()
                 .addKeyword("SELECT")
                 .addKeyword("DROP TABLE")
-                .ignoreCase()
                 .build();
     }
     
@@ -36,19 +37,21 @@ public class InputCheck {
     public boolean CheckingInput(String input) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking{
         if(valueParam(input)){
            throw new ResponseErrorParam.LongitudeErroring("Campo de busqueda Vacio",400);
-        } 
-        var result = trie.parseText(input);
-        
-        System.out.println(result.isEmpty());
-        if(!result.isEmpty()){
-            throw new ResponseErrorParam.ParamingChecking("Campo de busqueda no valido.");
         }
+        if (input.length() >= 64){
+            throw new ResponseErrorParam.ParamingChecking("Consulta con parametros extenso");
+        }else{
+            var result = trie.parseText(input);
+            return result.isEmpty();
+        }
+            
        
-        return true;
+        //Systelem.out.println(Arrays.toString(parts_check));
+       
+       
             
         
         
-        //Systelem.out.println(Arrays.toString(parts_check));
     }
     
 }
