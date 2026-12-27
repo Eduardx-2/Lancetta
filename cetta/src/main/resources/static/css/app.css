@@ -56,6 +56,7 @@
 
 /* ── Tokens por rol · claro (default) ── */
 :root {
+  color-scheme: light;
   --bg: #faf3e6;
   --surface: #fffbf3;
   --surface-2: #f4e8d3;
@@ -106,6 +107,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #1a110b;
   --surface: #251810;
   --surface-2: #2f2017;
@@ -329,6 +331,9 @@ img {
 }
 .btn-icon:hover {
   background: var(--surface-2);
+}
+[data-tema-toggle] [hidden] {
+  display: none;
 }
 
 .header-actions {
@@ -1243,10 +1248,18 @@ img {
   margin: 48px auto;
   padding: 32px 16px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--warn);
+  border-top-width: 4px;
   border-radius: 22px;
   box-shadow: var(--shadow-tarjeta);
+  color: var(--text);
   text-align: center;
+}
+[data-theme="dark"] .error-busqueda {
+  background: var(--surface-2);
+}
+.error-busqueda--alerta {
+  border-color: var(--bad);
 }
 @media (min-width: 1024px) {
   .error-busqueda {
@@ -1254,6 +1267,7 @@ img {
   }
 }
 .error-busqueda__icon {
+  display: block;
   width: 48px;
   height: 48px;
   margin: 0 auto 16px;
@@ -1266,8 +1280,9 @@ img {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
-  padding: 0 10px;
+  padding: 0 12px;
   border-radius: 999px;
+  border: 1px solid var(--warn);
   background: var(--warn-bg);
   color: var(--warn);
   font-size: 12px;
@@ -1276,6 +1291,7 @@ img {
   text-transform: uppercase;
 }
 .error-busqueda--alerta .error-busqueda__badge {
+  border-color: var(--bad);
   background: var(--bad-bg);
   color: var(--bad);
 }
@@ -1291,6 +1307,10 @@ img {
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
+.error-busqueda .btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
 
 .alert {
   display: flex;
@@ -1298,27 +1318,29 @@ img {
   align-items: flex-start;
   padding: 16px;
   border-radius: 14px;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   background: var(--surface-2);
+  color: var(--text);
   text-align: left;
 }
 .alert--error {
   background: var(--bad-bg);
-  border-color: transparent;
+  border-color: var(--bad);
   color: var(--bad);
 }
 .alert--warn {
   background: var(--warn-bg);
-  border-color: transparent;
+  border-color: var(--warn);
   color: var(--warn);
 }
 .alert--warm {
   background: var(--amber-soft);
-  border: 1px solid var(--amber);
+  border-color: var(--amber);
   color: var(--text);
 }
 .alert--info {
   background: var(--surface-2);
+  color: var(--text);
 }
 
 .idea-grid {
@@ -1615,20 +1637,64 @@ img {
     grid-template-columns: 1.3fr 1fr;
   }
 }
+.visor__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
 .visor__canvas-wrap {
   position: relative;
   border-radius: 22px;
   background: radial-gradient(circle at 50% 40%, var(--surface-2), var(--surface-3));
   border: 1px solid var(--line);
   overflow: hidden;
-  min-height: 320px;
+  min-height: 520px;
+  height: min(68vh, 640px);
 }
 .visor__canvas-wrap canvas {
   width: 100% !important;
   height: 100% !important;
   display: block;
-  min-height: 320px;
+  min-height: 520px;
+  touch-action: none;
 }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.label { font-size: 13px; color: var(--text); }
+.label b { display: block; font-weight: 600; }
+.label span { display: block; color: var(--dim); font-size: 12px; }
+.label.focus b { color: var(--primary); }
+.leader { fill: none; stroke: var(--ui); stroke-width: 1; }
+.leader.focus { stroke: var(--primary); stroke-width: 1.5; }
+.caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  display: none;
+}
+@media (max-width: 640px) {
+  .labels { display: none; }
+  .caption { display: block; }
+}
+.visor__svg {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  min-height: 360px;
+  overflow: auto;
+}
+.visor__svg svg { width: 100%; height: auto; display: block; color: var(--text); }
+.visor__svg g { cursor: pointer; }
+.visor__svg g:hover ellipse,
+.visor__svg g:hover path { filter: brightness(1.08); }
+.visor__svg g.is-selected { outline: 2px solid var(--primary); outline-offset: 2px; }
 .visor__controls {
   display: flex;
   flex-wrap: wrap;

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html
+  lang="es-AR"
+  xmlns:th="http://www.thymeleaf.org"
+  th:replace="~{layout/base :: layout('Lancetta · Error', ~{::main})}"
+>
+  <th:block th:fragment="main">
+    <section class="error-busqueda error-busqueda--alerta" role="alert" aria-live="assertive">
+      <svg class="error-busqueda__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v6M12 16h.01" />
+      </svg>
+      <span class="error-busqueda__badge" th:text="${status} ?: 'Error'">Error</span>
+      <h1
+        class="error-busqueda__titulo"
+        th:text="${status == 404 or status == '404'} ? 'No encontramos esta página' : 'Hubo un problema con la solicitud'"
+      >Hubo un problema con la solicitud</h1>
+      <p
+        class="error-busqueda__texto"
+        th:text="${status == 404 or status == '404'} ? 'La dirección que buscaste no existe o todavía no está disponible. Volvé al buscador para seguir explorando relojes y calibres.' : (${status == 400 or status == '400'} ? 'Faltan datos o la consulta de búsqueda está incompleta. Volvé al buscador e intentá de nuevo.' : 'No pudimos completar esta página en este momento. Probá volver al buscador e intentar nuevamente.')"
+      >No pudimos completar esta página en este momento. Probá volver al buscador e intentar nuevamente.</p>
+      <a class="btn btn-primary" href="/" th:href="@{/}">Volver al buscador</a>
+    </section>
+  </th:block>
+</html>

@@ -1,42 +1,100 @@
 /**
  * Tema claro/oscuro de Lancetta.
- * Se ejecuta antes de pintar para evitar flash: leer localStorage / prefers-color-scheme
- * y poner data-theme en <html>.
+ * Se ejecuta de forma bloqueante en <head> antes del primer pintado (sin FOUC):
+ * lee localStorage con fallback a cookie, aplica data-theme en <html> y mantiene
+ * sincronizados los botones [data-tema-toggle] ante navegación, bfcache, pestañas y HTMX.
  */
 (function () {
   var KEY = "lancetta-tema";
+  var COOKIE_OPTS = "; Path=/; Max-Age=31536000; SameSite=Lax";
   var root = document.documentElement;
 
-  function preferred() {
+  function normalize(value) {
+    return value === "dark" || value === "light" ? value : null;
+  }
+
+  function readCookie() {
     try {
-      var saved = localStorage.getItem(KEY);
-      if (saved === "dark" || saved === "light") return saved;
+      var raw = document.cookie;
+      if (!raw) return null;
+      var parts = raw.split(";");
+      var prefix = KEY + "=";
+      for (var i = 0; i < parts.length; i++) {
+        var entry = parts[i].trim();
+        if (entry.indexOf(prefix) === 0) {
+          return normalize(decodeURIComponent(entry.slice(prefix.length)));
+        }
+      }
     } catch (_) {}
-    /* Claro por defecto (tokens.md); no seguimos prefers-color-scheme al primer visitante */
+    return null;
+  }
+
+  function writeCookie(theme) {
+    try {
+      document.cookie = KEY + "=" + encodeURIComponent(theme) + COOKIE_OPTS;
+    } catch (_) {}
+  }
+
+  function readStorage() {
+    try {
+      return normalize(localStorage.getItem(KEY));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStorage(theme) {
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch (_) {}
+  }
+
+  function preferred() {
+    var saved = readStorage();
+    if (saved) return saved;
+    var fromCookie = readCookie();
+    if (fromCookie) return fromCookie;
+    /* Claro por defecto; no seguimos prefers-color-scheme al primer visitante */
     return "light";
   }
 
-  function apply(theme) {
-    if (theme === "dark") {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
-    document.querySelectorAll("[data-tema-toggle]").forEach(function (btn) {
-      var dark = theme === "dark";
+  function syncButtons(theme) {
+    var dark = theme === "dark";
+    var buttons = document.querySelectorAll("[data-tema-toggle]");
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
       btn.setAttribute("aria-pressed", dark ? "true" : "false");
       btn.setAttribute("aria-label", dark ? "Pasar a modo claro" : "Pasar a modo oscuro");
       var sun = btn.querySelector("[data-icon-sun]");
       var moon = btn.querySelector("[data-icon-moon]");
       if (sun && moon) {
-        sun.hidden = !dark;
-        moon.hidden = dark;
+        if (dark) {
+          sun.removeAttribute("hidden");
+          moon.setAttribute("hidden", "");
+        } else {
+          sun.setAttribute("hidden", "");
+          moon.removeAttribute("hidden");
+        }
       }
-    });
+    }
   }
 
-  var initial = preferred();
-  apply(initial);
+  function apply(theme) {
+    var resolved = theme === "dark" ? "dark" : "light";
+    if (resolved === "dark") {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    syncButtons(resolved);
+  }
+
+  function syncFromStore() {
+    apply(preferred());
+  }
+
+  /* Aplicación inmediata antes del primer pintado */
+  apply(preferred());
 
   window.LancettaTema = {
     get: function () {
@@ -44,22 +102,41 @@
     },
     set: function (theme) {
       var t = theme === "dark" ? "dark" : "light";
-      try {
-        localStorage.setItem(KEY, t);
-      } catch (_) {}
+      writeStorage(t);
+      writeCookie(t);
       apply(t);
     },
     toggle: function () {
       this.set(this.get() === "dark" ? "light" : "dark");
     },
+    sync: syncFromStore,
   };
 
-  document.addEventListener("DOMContentLoaded", function () {
-    apply(preferred());
-    document.querySelectorAll("[data-tema-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        window.LancettaTema.toggle();
-      });
+  /* Evita listeners duplicados si HTMX re-evalúa un fragmento que incluya tema.js */
+  if (!window.__lancettaTemaBound) {
+    window.__lancettaTemaBound = true;
+
+    document.addEventListener("DOMContentLoaded", syncFromStore);
+    window.addEventListener("pageshow", syncFromStore);
+
+    window.addEventListener("storage", function (e) {
+      if (!e || e.key === null || e.key === KEY) {
+        var next = e ? normalize(e.newValue) : null;
+        if (!next) next = preferred();
+        writeCookie(next);
+        apply(next);
+      }
     });
-  });
+
+    document.addEventListener("htmx:afterSwap", syncFromStore);
+    document.addEventListener("htmx:historyRestore", syncFromStore);
+
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      var btn = target.closest("[data-tema-toggle]");
+      if (!btn) return;
+      window.LancettaTema.toggle();
+    });
+  }
 })();
