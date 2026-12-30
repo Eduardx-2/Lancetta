@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import com.ParamsCheck.InputCheck;
 import com.errorsResponse.ResponseErrorParam;
+import com.req.reqSearch;
+import java.io.IOException;
 /**
  *
  * @author eduardx_2
@@ -31,12 +33,12 @@ public class Pages {
     
     
     @GetMapping("/buscar")
-    public String buscarReloj(@RequestParam(name = "q",required = true) String paramSearch) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking{
+    public String buscarReloj(@RequestParam(name = "q",required = true) String paramSearch) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking, IOException{
         InputCheck n = new InputCheck();
         if(!n.CheckingInput(paramSearch)){
             throw new ResponseErrorParam.ParamingChecking("Campo de busqueda no valido.");
         }
-        
+        reqSearch.reqCalibreSearch(paramSearch);
         return "fragments/resultados";
        
     }

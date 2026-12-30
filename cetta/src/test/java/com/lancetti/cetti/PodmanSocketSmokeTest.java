@@ -25,7 +25,7 @@ class PodmanSocketSmokeTest {
 			DockerImageName.parse("docker.io/pgvector/pgvector:pg18")
 					.asCompatibleSubstituteFor("postgres"))
 			.withDatabaseName("lancetta")
-			.withUsername("eduardxwatch")
+			.withUsername("")
 			.withPassword("test");
 
 	static boolean podmanSocketExists() {
