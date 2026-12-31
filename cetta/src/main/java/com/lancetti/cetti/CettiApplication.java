@@ -5,7 +5,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(scanBasePackages = {
         "com.controller",
-        "com.errors"
+        "com.errors",
+        "com.json",
+        "com.ParamsCheck",
+        "com.req"
 })
 public class CettiApplication {
 

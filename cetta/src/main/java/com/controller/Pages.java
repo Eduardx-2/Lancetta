@@ -4,42 +4,72 @@
  */
 package com.controller;
 
+import java.io.IOException;
+
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
+
 import com.ParamsCheck.InputCheck;
 import com.errorsResponse.ResponseErrorParam;
-import com.req.reqSearch;
-import java.io.IOException;
+import com.json.CaliberResponseParser;
+import com.json.CaliberSearchResult;
+import com.req.CaliberHttpResponse;
+import com.req.ReqSearch;
+
 /**
  *
  * @author eduardx_2
  */
-
 @Controller
 public class Pages {
-    
-    //private static final InputCheck n = new InputCheck();
-    
+
+    private final ReqSearch req;
+    private final InputCheck inputCheck;
+    private final CaliberResponseParser caliberResponseParser;
+
+    public Pages(ReqSearch req, InputCheck inputCheck, CaliberResponseParser caliberResponseParser) {
+        this.req = req;
+        this.inputCheck = inputCheck;
+        this.caliberResponseParser = caliberResponseParser;
+    }
+
     @GetMapping("/index")
-    public String index(){
+    public String index() {
         return "pages/index";
     }
-    
+
     @GetMapping("/")
-    public String indexPage(){
+    public String indexPage() {
         return "pages/index";
     }
-    
-    
+
     @GetMapping("/buscar")
-    public String buscarReloj(@RequestParam(name = "q",required = true) String paramSearch) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking, IOException{
-        InputCheck n = new InputCheck();
-        if(!n.CheckingInput(paramSearch)){
+    public String buscarReloj(@RequestParam(name = "q") String paramSearch,Model model,@RequestHeader(name = "HX-Request", required = false) String htmxRequest
+    ) throws ResponseErrorParam.LongitudeErroring, ResponseErrorParam.ParamingChecking {
+        if (!inputCheck.CheckingInput(paramSearch)) {
             throw new ResponseErrorParam.ParamingChecking("Campo de busqueda no valido.");
         }
-        reqSearch.reqCalibreSearch(paramSearch);
+        CaliberSearchResult resultado;
+        try {
+            resultado = requestAndParseCaliber(paramSearch);
+        } catch (ResponseErrorParam.ResponseBodyTooLargeException ex) {
+            resultado = CaliberSearchResult.responseTooLarge();
+        } catch (IOException ex) {
+            resultado = CaliberSearchResult.serviceUnavailable();
+        }
+        model.addAttribute("resultado", resultado);
+        model.addAttribute("q", paramSearch);
+        if ("true".equalsIgnoreCase(htmxRequest)) {
+            return "fragments/resultados :: resultados";
+        }
         return "fragments/resultados";
-       
+    }
+
+    private CaliberSearchResult requestAndParseCaliber(String searchQuery) throws IOException {
+        CaliberHttpResponse httpResponse = req.searchCaliber(searchQuery);
+        return caliberResponseParser.parseCaliberResponse(httpResponse.statusCode(), httpResponse.body());
     }
 }

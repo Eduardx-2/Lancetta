@@ -18,6 +18,18 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 @ControllerAdvice
 public class DeviceError {
     
+    @ExceptionHandler(ResponseErrorParam.ResponseBodyTooLargeException.class)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public String errorBodyApi(ResponseErrorParam.HandleConnectError e){
+        return "error/longitud-invalida";
+    }
+    
+    @ExceptionHandler(ResponseErrorParam.HandleConnectError.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public String errorConnectApi(ResponseErrorParam.HandleConnectError e){
+        return "error/longitud-invalida";
+    }
+    
     @ExceptionHandler(ResponseErrorParam.ParamingChecking.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public String campoInvalido(ResponseErrorParam.ParamingChecking e){

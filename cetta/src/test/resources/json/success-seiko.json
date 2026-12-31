@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "query": "2824-2",
+  "matched_name": "ETA 2824-2",
+  "sources": [
+    { "name": "ranfft", "url": "https://ranfft.org/eta2824" },
+    { "name": "mizeni", "url": "http://mizeni.com/eta2824" }
+  ],
+  "data": {
+    "summary": {
+      "dimensions": "25.6 mm",
+      "height": "4.6 mm",
+      "jewels": "25"
+    },
+    "movement": { "Winding": "Automatic" },
+    "timegrapher": { "Beat": "28800" },
+    "origin_and_references": { "Manufacturer": "ETA" },
+    "specifications": { "Frequency": "4 Hz" },
+    "seiko_details": {
+      "accuracy": "+/-20 s/d",
+      "day_date": "Yes",
+      "gmt_world_time": "No",
+      "chronograph": "No",
+      "rate": "28800",
+      "notes": "Mizeni notes",
+      "extra_attributes": { "Power reserve": "38h" }
+    }
+  },
+  "alternatives": [
+    { "name": "ETA 2824-2A", "url": "https://ranfft.org/eta28242a" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "query": "7S26",
+  "matched_name": "Seiko 7S26",
+  "sources": null,
+  "data": {
+    "summary": {
+      "dimensions": "27.0 mm",
+      "height": null,
+      "jewels": "21"
+    },
+    "movement": null,
+    "timegrapher": null,
+    "origin_and_references": null,
+    "specifications": null,
+    "seiko_details": null
+  },
+  "alternatives": null
+}

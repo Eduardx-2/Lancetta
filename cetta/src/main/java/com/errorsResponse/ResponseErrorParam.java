@@ -3,12 +3,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.errorsResponse;
+import java.io.IOException;
+
 
 /**
  *
  * @author eduardx_2
  */
 public class ResponseErrorParam extends Exception{
+    
+    public static class ResponseBodyTooLargeException extends IOException {
+        public ResponseBodyTooLargeException() {
+            super("response body exceeds 1 MiB");
+        }
+    }
+    
+    public static class HandleConnectError extends IOException{
+        public HandleConnectError(String error){
+            super(error);
+        }
+    }
     
     //muestra el mensaje de error; cuando se encuentra un patron de ataque
     public static class ParamingChecking extends Exception{

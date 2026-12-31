@@ -186,5 +186,41 @@
       <span class="badge-cov badge-cov--none">Sin despiece</span>
       <p style="margin-top: 12px">Todavía no tenemos el despiece de este calibre.</p>
     </section>
+
+    <section th:fragment="sin-resultados-calibre(consulta, titulo)" class="state-box" id="estado-sin-resultados-calibre">
+      <svg class="state-box__icon" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="32" cy="32" r="16" />
+        <path d="M44 44l14 14" />
+        <path d="M26 26l12 12M38 26L26 38" stroke-width="2.2" />
+      </svg>
+      <h2 th:text="${titulo}">No encontramos resultados</h2>
+      <p th:if="${consulta != null and !#strings.isEmpty(consulta)}">
+        Consulta: <span class="font-mono" th:text="${consulta}"></span>
+      </p>
+    </section>
+
+    <section th:fragment="error-calibre(mensaje, consulta)" id="estado-error-calibre" style="margin-bottom: 48px; max-width: 640px; margin-inline: auto">
+      <div class="alert alert--error" role="alert">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v6M12 16h.01" />
+        </svg>
+        <div style="flex: 1">
+          <strong th:text="${mensaje}">No pudimos traer los resultados.</strong>
+          <p style="margin: 4px 0 12px; color: var(--bad)">Tu consulta se conserva.</p>
+          <button
+            type="button"
+            class="btn btn-primary"
+            style="background: var(--bad); border-color: var(--bad); color: var(--on-primary)"
+            th:attr="hx-get=@{/buscar(q=${consulta})}"
+            hx-target="#resultados-live"
+            hx-push-url="true"
+          >
+            Reintentar
+          </button>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
+

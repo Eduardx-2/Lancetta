@@ -35,8 +35,9 @@
       <h2 class="error-busqueda__titulo">El texto de búsqueda supera el límite o contiene caracteres no permitidos</h2>
       <p
         class="error-busqueda__texto"
-        th:text="${mensaje != null and !#strings.isEmpty(#strings.trim(mensaje)) ? mensaje : 'Probá con un código o término corto y limpio: hasta 100 caracteres, sin comandos ni símbolos raros. Por ejemplo: NH35 o SRPD55.'}"
-      >Probá con un código o término corto y limpio: hasta 100 caracteres, sin comandos ni símbolos raros. Por ejemplo: NH35 o SRPD55.</p>
+        th:with="limite=${T(com.ParamsCheck.InputCheck).MAX_QUERY_LENGTH}"
+        th:text="${mensaje != null and !#strings.isEmpty(#strings.trim(mensaje)) ? mensaje : 'Probá con un código o término corto y limpio: hasta ' + limite + ' caracteres, sin comandos ni símbolos raros. Por ejemplo: NH35 o SRPD55.'}"
+      >Probá con un código o término corto y limpio: hasta 63 caracteres, sin comandos ni símbolos raros. Por ejemplo: NH35 o SRPD55.</p>
       <a class="btn btn-primary" href="/" th:href="@{/}">Intentar otra búsqueda</a>
     </section>
   </body>

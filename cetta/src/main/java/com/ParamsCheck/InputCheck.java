@@ -5,17 +5,18 @@
 package com.ParamsCheck;
 
 import com.errorsResponse.ResponseErrorParam;
-import java.util.Arrays;
-import java.util.Collection;
-import org.ahocorasick.trie.Emit;
 import org.ahocorasick.trie.Trie;
+import org.springframework.stereotype.Component;
 
 /**
  *
  * @author eduardx_2
  */
+@Component
 public class InputCheck {
-    
+
+    public static final int MAX_QUERY_LENGTH = 63;
+
     //Algoritmo Aho-Corasick
     private final Trie trie;
     //si no hay texto retorna true
@@ -38,7 +39,7 @@ public class InputCheck {
         if(valueParam(input)){
            throw new ResponseErrorParam.LongitudeErroring("Campo de busqueda Vacio",400);
         }
-        if (input.length() >= 64){
+        if (input.length() > MAX_QUERY_LENGTH){
             throw new ResponseErrorParam.ParamingChecking("Consulta con parametros extenso");
         }else{
             var result = trie.parseText(input);

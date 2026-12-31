@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "query": "<b>q</b>",
+  "matched_name": "<img src=x onerror=alert(1)>",
+  "sources": [
+    { "name": "<script>alert(1)</script>", "url": "javascript:alert(1)" },
+    { "name": "data url", "url": "data:text/html,hi" },
+    { "name": "relative", "url": "/interno" },
+    { "name": "protocol-relative", "url": "//evil.example/x" },
+    { "name": "broken", "url": "https://exa mple.com" },
+    { "name": "ok", "url": "https://ranfft.org/safe" }
+  ],
+  "data": {
+    "summary": {
+      "dimensions": "<b>25mm</b>",
+      "height": "4 mm",
+      "jewels": "17"
+    },
+    "movement": { "<i>Winding</i>": "<b>Auto</b>" },
+    "timegrapher": {},
+    "origin_and_references": {},
+    "specifications": {},
+    "seiko_details": null
+  },
+  "alternatives": []
+}

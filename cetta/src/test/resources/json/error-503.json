@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "code": "SOURCE_RATE_LIMITED",
+  "message": "Upstream search is busy. Try again shortly."
+}

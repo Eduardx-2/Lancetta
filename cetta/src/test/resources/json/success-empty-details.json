@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "query": "ghost",
+  "matched_name": "Ghost Caliber",
+  "sources": [],
+  "data": {
+    "summary": {
+      "dimensions": null,
+      "height": null,
+      "jewels": null
+    },
+    "movement": {},
+    "timegrapher": {},
+    "origin_and_references": {},
+    "specifications": {},
+    "seiko_details": null
+  },
+  "alternatives": []
+}

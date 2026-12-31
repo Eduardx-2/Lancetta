@@ -18,6 +18,99 @@
       <path d="M44 28v16l10 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
 
+    <svg th:fragment="svg-reloj-visible" width="72" height="72" viewBox="0 0 88 88" fill="none" aria-hidden="true" style="color: var(--copper)">
+      <circle cx="44" cy="44" r="30" stroke="currentColor" stroke-width="3" opacity=".35"/>
+      <circle cx="44" cy="44" r="24" fill="currentColor" opacity=".08"/>
+      <circle cx="44" cy="44" r="3" fill="currentColor"/>
+      <path d="M44 28v16l10 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <th:block th:fragment="enlace-calibre(enlace)">
+      <a
+        th:if="${enlace.safeUrl() != null}"
+        th:href="${enlace.safeUrl()}"
+        th:text="${enlace.name()}"
+        rel="noopener noreferrer"
+      ></a>
+      <span th:if="${enlace.safeUrl() == null}" th:text="${enlace.name()}"></span>
+    </th:block>
+
+    <section th:fragment="mapa-calibre(titulo, mapa)" th:if="${mapa != null and !mapa.isEmpty()}" class="watch-card__specs">
+      <h4 th:text="${titulo}">Sección</h4>
+      <dl>
+        <th:block th:each="entry : ${mapa}">
+          <dt th:text="${entry.key}">Clave</dt>
+          <dd th:text="${entry.value}">Valor</dd>
+        </th:block>
+      </dl>
+    </section>
+
+    <article class="watch-card" th:fragment="tarjeta-calibre(caliber)" style="margin-bottom: 16px">
+      <div class="watch-card__media" aria-hidden="true">
+        <svg th:replace="~{fragments/tarjeta :: svg-reloj-visible}"></svg>
+      </div>
+      <div th:with="data=${caliber.data()}">
+        <h3 class="watch-card__name" th:text="${caliber.matchedName()}">Calibre</h3>
+
+        <section
+          th:if="${data.summary() != null and data.summary().hasDisplayableFields()}"
+          class="watch-card__specs"
+        >
+          <h4>Resumen</h4>
+          <dl>
+            <th:block th:if="${!#strings.isEmpty(data.summary().dimensions())}">
+              <dt>Dimensiones</dt>
+              <dd th:text="${data.summary().dimensions()}"></dd>
+            </th:block>
+            <th:block th:if="${!#strings.isEmpty(data.summary().height())}">
+              <dt>Altura</dt>
+              <dd th:text="${data.summary().height()}"></dd>
+            </th:block>
+            <th:block th:if="${!#strings.isEmpty(data.summary().jewels())}">
+              <dt>Rubíes</dt>
+              <dd th:text="${data.summary().jewels()}"></dd>
+            </th:block>
+          </dl>
+        </section>
+
+        <div th:replace="~{fragments/tarjeta :: mapa-calibre('Movimiento', ${data.movement()})}"></div>
+        <div th:replace="~{fragments/tarjeta :: mapa-calibre('Timegrapher', ${data.timegrapher()})}"></div>
+        <div th:replace="~{fragments/tarjeta :: mapa-calibre('Origen y referencias', ${data.originAndReferences()})}"></div>
+        <div th:replace="~{fragments/tarjeta :: mapa-calibre('Especificaciones', ${data.specifications()})}"></div>
+
+        <section
+          th:if="${data.seikoDetails() != null and !data.seikoDetails().toOrderedAttributes().isEmpty()}"
+          class="watch-card__specs"
+        >
+          <h4>Seiko</h4>
+          <dl>
+            <th:block th:each="entry : ${data.seikoDetails().toOrderedAttributes()}">
+              <dt th:text="${entry.key}">Clave</dt>
+              <dd th:text="${entry.value}">Valor</dd>
+            </th:block>
+          </dl>
+        </section>
+
+        <section th:if="${!caliber.sources().isEmpty()}" class="watch-card__refs">
+          <h4>Fuentes</h4>
+          <ul>
+            <li th:each="enlace : ${caliber.sources()}">
+              <th:block th:replace="~{fragments/tarjeta :: enlace-calibre(${enlace})}"></th:block>
+            </li>
+          </ul>
+        </section>
+
+        <section th:if="${!caliber.alternatives().isEmpty()}" class="watch-card__refs">
+          <h4>Alternativas</h4>
+          <ul>
+            <li th:each="enlace : ${caliber.alternatives()}">
+              <th:block th:replace="~{fragments/tarjeta :: enlace-calibre(${enlace})}"></th:block>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
     <!-- Tarjeta: Seiko SRPD55K1 · 3D -->
     <article class="watch-card" th:fragment="tarjeta-srpd55" style="margin-bottom: 16px">
       <div class="watch-card__media" aria-hidden="true">

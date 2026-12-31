@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "code": "SOURCE_UNAVAILABLE",
+  "message": "The upstream source is unavailable."
+}

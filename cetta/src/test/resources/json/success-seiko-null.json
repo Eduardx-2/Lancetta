@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "query": "2824-2",
+  "matched_name": "ETA 2824-2",
+  "sources": [
+    { "name": "ranfft", "url": "https://ranfft.org/eta2824" }
+  ],
+  "data": {
+    "summary": {
+      "dimensions": "25.6 mm",
+      "height": "4.6 mm",
+      "jewels": "25"
+    },
+    "movement": { "Winding": "Automatic" },
+    "timegrapher": { "Beat": "28800" },
+    "origin_and_references": { "Manufacturer": "ETA" },
+    "specifications": { "Frequency": "4 Hz" },
+    "seiko_details": null
+  },
+  "alternatives": []
+}

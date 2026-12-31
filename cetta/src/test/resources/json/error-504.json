@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "code": "SOURCE_TIMEOUT",
+  "message": "The upstream source timed out."
+}

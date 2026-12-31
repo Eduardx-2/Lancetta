@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "query": "NH35",
+  "matched_name": "Seiko NH35",
+  "unexpected_root": true,
+  "sources": [
+    { "name": "ranfft", "url": "https://ranfft.org/nh35", "rank": 1 }
+  ],
+  "data": {
+    "summary": {
+      "dimensions": "27.4 mm",
+      "height": "5.6 mm",
+      "jewels": "24",
+      "color": "ignored"
+    },
+    "movement": { "Winding": "Automatic" },
+    "timegrapher": {},
+    "origin_and_references": {},
+    "specifications": {},
+    "nested_extra": { "foo": "bar" }
+  },
+  "alternatives": []
+}
